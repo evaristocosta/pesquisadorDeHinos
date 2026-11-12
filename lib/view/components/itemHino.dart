@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 
 import 'package:pesquisadorhinos/controller/requisitaEstilos.dart';
 import 'package:pesquisadorhinos/view/exibicaoLetra.dart';
@@ -108,9 +108,7 @@ class ItemHino extends StatelessWidget {
             ),
             Padding(
                 padding: const EdgeInsets.only(top: 14.0, bottom: 8),
-                child: Html(
-                  data: texto,
-                )),
+                child: HtmlWidget(texto)),
             Divider(
               color: RequisitaEstilo.cinza(40),
             ),

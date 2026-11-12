@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -155,7 +155,7 @@ class _SobreState extends State<Sobre> {
                               fontSize: 24,
                               fontFamily: 'Raleway',
                             )),
-                        Html(data: """
+                        HtmlWidget("""
                         <p>
                           O aplicativo Pesquisador de Hinos ou "Qual é o hino?" vêm como proposta para a
                           solução de um problema recorrente que é a dificuldade de encontrar determinados hinos
@@ -226,7 +226,7 @@ class _SobreState extends State<Sobre> {
                             fontFamily: 'Raleway',
                           ),
                         ),
-                        Html(data: """
+                        HtmlWidget("""
                         <ul>
                           <li>Smashicons</li>
                           <li>Those Icons</li>
