@@ -15,7 +15,15 @@ Para esta versão, estão previstas as seguintes funcionalidades:
 - Seleção de hinos por categoria, alfabeto, coletânea, cultos especiais e sugestões;
 - Exibição da letra do hino na íntegra.
 
-Caso esteja interessado na documentação do software, favor entrar em contato via email.
+## Documentação e Planos
+
+A documentação técnica e os planos de evolução do projeto estão estruturados na pasta **[documentation/](documentation/)**:
+
+- **[documentation/README.md](documentation/README.md)**: Visão geral da organização de documentação interna.
+- **[documentation/follow-ups/](documentation/follow-ups/)**: Planos, auditorias e propostas técnicas pendentes ou em andamento.
+- **[documentation/plans/](documentation/plans/)**: Planos e intervenções já concluídos, arquivados com data no nome do arquivo (ex.: `YYYY-MM-DD-<titulo>.md`).
+- **[docs/](docs/)**: Landing page institucional e políticas de privacidade publicadas via GitHub Pages.
+- **[AGENTS.md](AGENTS.md)**: Guia e diretrizes de arquitetura, ferramentas e restrições para agentes de IA e desenvolvedores.
 
 ## Banco de Dados
 

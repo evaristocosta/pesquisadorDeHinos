@@ -1,5 +1,3 @@
-import 'package:validators/validators.dart';
-
 import 'package:pesquisadorhinos/model/Hino.dart';
 import 'package:pesquisadorhinos/controller/processaHinos.dart';
 
@@ -15,7 +13,7 @@ class ControlaPesquisa {
     processaHinos = new ProcessaHinos();
     var pesquisa;
 
-    isInt(chave)
+    int.tryParse(chave) != null
         ? pesquisa = """
         SELECT 
           idhinos,
