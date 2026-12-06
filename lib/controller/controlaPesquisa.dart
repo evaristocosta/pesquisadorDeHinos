@@ -57,7 +57,7 @@ class ControlaPesquisa {
         '%$chave%',
         '%$chave%',
         '%$chave%',
-        '%$chave%'
+        '%$chave%',
       ];
     }
 

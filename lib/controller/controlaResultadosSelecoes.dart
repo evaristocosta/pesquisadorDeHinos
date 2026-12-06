@@ -34,19 +34,22 @@ class ControlaResultadosSelecoes {
 
       case 'especiais':
         Map especiais = json.decode(
-            await rootBundle.loadString('assets/database/especiais.json'));
+          await rootBundle.loadString('assets/database/especiais.json'),
+        );
         numerosEscolhidos = especiais[busca.toLowerCase()].toList();
         break;
 
       case 'sugestoes':
         Map sugestoes = json.decode(
-            await rootBundle.loadString('assets/database/sugestoes.json'));
+          await rootBundle.loadString('assets/database/sugestoes.json'),
+        );
         numerosEscolhidos = sugestoes[busca.toLowerCase()].toList();
         break;
     }
 
     if (['tema', 'alfabeto', 'coletanea'].contains(id)) {
-      pesquisa = """
+      pesquisa =
+          """
         SELECT 
           idhinos,
           numero,
@@ -67,7 +70,8 @@ class ControlaResultadosSelecoes {
       }
 
       final placeholders = List.filled(numerosEscolhidos.length, '?').join(',');
-      pesquisa = """
+      pesquisa =
+          """
         SELECT 
           idhinos,
           numero,

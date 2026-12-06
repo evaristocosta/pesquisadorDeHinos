@@ -15,10 +15,13 @@ Future<String> conectaBancoDeDados() async {
 
   if (!await arquivoBanco.exists()) {
     // Copy from asset on first bootstrap only.
-    ByteData data =
-        await rootBundle.load(join("assets/database", "pesquisadorHinos_v2.db"));
-    List<int> bytes =
-        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+    ByteData data = await rootBundle.load(
+      join("assets/database", "pesquisadorHinos_v2.db"),
+    );
+    List<int> bytes = data.buffer.asUint8List(
+      data.offsetInBytes,
+      data.lengthInBytes,
+    );
 
     // Write and flush the bytes written.
     await arquivoBanco.writeAsBytes(bytes, flush: true);
