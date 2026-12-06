@@ -1,17 +1,10 @@
 import 'dart:convert';
-import 'package:sqflite/sqflite.dart';
-
-import 'package:pesquisadorhinos/database/conectaBancoDeDados.dart';
+import 'package:pesquisadorhinos/database/databaseProvider.dart';
 
 class ConsultaBanco {
-  pesquisa(String pesquisa) async {
-    var caminho = await conectaBancoDeDados();
-
-    // open the database
-    Database bd = await openDatabase(caminho, readOnly: true);
-    var resposta = await bd.rawQuery(pesquisa);
-
-    await bd.close();
+  pesquisa(String pesquisa, [List<Object?>? argumentos]) async {
+    final bd = await DatabaseProvider.instancia.banco;
+    final resposta = await bd.rawQuery(pesquisa, argumentos);
 
     return jsonEncode(resposta);
   }

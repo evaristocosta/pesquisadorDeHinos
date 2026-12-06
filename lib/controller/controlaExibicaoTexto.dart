@@ -8,6 +8,7 @@ class ControlaExibicaoTexto {
   busca(int idhinos) async {
     processaHinos = new ProcessaHinos();
     var pesquisa;
+    final argumentos = <Object?>[idhinos];
 
     pesquisa = """
         SELECT 
@@ -20,9 +21,9 @@ class ControlaExibicaoTexto {
         FROM 
           hinos
         WHERE
-          idhinos=$idhinos 
+          idhinos=? 
       """;
 
-    hinos = await processaHinos.preencher(pesquisa, true);
+    hinos = await processaHinos.preencher(pesquisa, true, argumentos);
   }
 }

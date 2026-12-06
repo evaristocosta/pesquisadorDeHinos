@@ -6,11 +6,11 @@ class ProcessaHinos {
   List<Hino> hinos = [];
   late ConsultaBanco consultaBanco;
 
-  preencher(String pesquisa, bool temHtml) async {
+  preencher(String pesquisa, bool temHtml, [List<Object?>? argumentos]) async {
     consultaBanco = new ConsultaBanco();
 
     try {
-      var resposta = await consultaBanco.pesquisa(pesquisa);
+      var resposta = await consultaBanco.pesquisa(pesquisa, argumentos);
       hinos = hinoFromJson(resposta);
 
       hinos.forEach((hino) {

@@ -12,9 +12,10 @@ class ControlaPesquisa {
   busca(String chave) async {
     processaHinos = new ProcessaHinos();
     var pesquisa;
+    List<Object?> argumentos = [];
 
-    int.tryParse(chave) != null
-        ? pesquisa = """
+    if (int.tryParse(chave) != null) {
+      pesquisa = """
         SELECT 
           idhinos,
           numero,
@@ -25,16 +26,18 @@ class ControlaPesquisa {
         FROM 
           hinos
         WHERE
-          numero LIKE \'$chave\' 
-      """
-        : pesquisa = """
+          numero LIKE ? 
+      """;
+      argumentos = [chave];
+    } else {
+      pesquisa = """
         SELECT 
           idhinos,
           numero,
           nome,
           CASE
-            WHEN INSTR(texto, \'$chave\') > 10 THEN
-              '...' || SUBSTR(texto, INSTR(texto, \'$chave\') - 10, 70) || '...' 
+            WHEN INSTR(texto, ?) > 10 THEN
+              '...' || SUBSTR(texto, INSTR(texto, ?) - 10, 70) || '...' 
             ELSE
               SUBSTR(texto, 1, 70) || '...' 
             END texto,
@@ -43,12 +46,21 @@ class ControlaPesquisa {
         FROM 
           hinos
         WHERE
-          nome LIKE \'%$chave%\' OR 
-          categoria LIKE \'%$chave%\' OR 
-          coletanea LIKE \'%$chave%\' OR 
-          texto LIKE \'%$chave%\'
+          nome LIKE ? OR 
+          categoria LIKE ? OR 
+          coletanea LIKE ? OR 
+          texto LIKE ?
       """;
+      argumentos = [
+        chave,
+        chave,
+        '%$chave%',
+        '%$chave%',
+        '%$chave%',
+        '%$chave%'
+      ];
+    }
 
-    hinos = await processaHinos.preencher(pesquisa, false);
+    hinos = await processaHinos.preencher(pesquisa, false, argumentos);
   }
 }

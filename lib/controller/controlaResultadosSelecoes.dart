@@ -16,7 +16,8 @@ class ControlaResultadosSelecoes {
     processaHinos = new ProcessaHinos();
     String coluna = '';
     String pesquisa = '';
-    String escolhidos = "(";
+    List<Object?> argumentos = [];
+    List<dynamic> numerosEscolhidos = [];
 
     switch (id) {
       case 'tema':
@@ -34,23 +35,13 @@ class ControlaResultadosSelecoes {
       case 'especiais':
         Map especiais = json.decode(
             await rootBundle.loadString('assets/database/especiais.json'));
-        List listaEspeciais = especiais[busca.toLowerCase()].toList();
-        listaEspeciais.forEach((especial) {
-          escolhidos += "$especial,";
-        });
-        escolhidos = escolhidos.substring(0, escolhidos.length - 1);
-        escolhidos += ')';
+        numerosEscolhidos = especiais[busca.toLowerCase()].toList();
         break;
 
       case 'sugestoes':
         Map sugestoes = json.decode(
             await rootBundle.loadString('assets/database/sugestoes.json'));
-        List listaSugestoes = sugestoes[busca.toLowerCase()].toList();
-        listaSugestoes.forEach((sugestao) {
-          escolhidos += "$sugestao,";
-        });
-        escolhidos = escolhidos.substring(0, escolhidos.length - 1);
-        escolhidos += ')';
+        numerosEscolhidos = sugestoes[busca.toLowerCase()].toList();
         break;
     }
 
@@ -66,9 +57,16 @@ class ControlaResultadosSelecoes {
         FROM 
           hinos
         WHERE
-          $coluna LIKE \'$busca%\' 
+          $coluna LIKE ? 
       """;
+      argumentos = ['$busca%'];
     } else {
+      if (numerosEscolhidos.isEmpty) {
+        hinos = [];
+        return;
+      }
+
+      final placeholders = List.filled(numerosEscolhidos.length, '?').join(',');
       pesquisa = """
         SELECT 
           idhinos,
@@ -80,11 +78,12 @@ class ControlaResultadosSelecoes {
         FROM 
           hinos
         WHERE
-          numero IN $escolhidos AND coletanea='COLETÂNEA'
+          numero IN ($placeholders) AND coletanea=?
         ORDER BY numero
       """;
+      argumentos = [...numerosEscolhidos, 'COLETÂNEA'];
     }
 
-    hinos = await processaHinos.preencher(pesquisa, false);
+    hinos = await processaHinos.preencher(pesquisa, false, argumentos);
   }
 }
