@@ -94,3 +94,6 @@ google-services.json
 *.pem
 build-log.txt
 **/ios/Flutter/ephemeral/
+# Widget Preview related
+.widget_preview/
+android/.idea/
