@@ -85,7 +85,15 @@ doc/api/
 *.js.deps
 *.js.map
 
-# Pessoais
+# Personal
 key.properties
 key.jks
 google-services.json
+
+# Ephemeral & local certificates
+*.pem
+build-log.txt
+**/ios/Flutter/ephemeral/
+# Widget Preview related
+.widget_preview/
+android/.idea/

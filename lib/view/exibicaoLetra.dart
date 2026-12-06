@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:pesquisadorhinos/controller/controlaExibicaoTexto.dart';
 import 'package:pesquisadorhinos/controller/requisitaEstilos.dart';
 import 'package:pesquisadorhinos/view/components/carregando.dart';
@@ -144,14 +144,12 @@ class _ExibicaoLetraState extends State<ExibicaoLetra> {
                           color: RequisitaEstilo.cinza(40),
                         ),
                       ),
-                      Html(
-                        data: pesquisador.hinos[0].texto ?? '',
-                        style: {
-                          "body": Style(
-                            fontSize: FontSize(_tamanhoTexto),
-                            lineHeight: LineHeight(1.4),
-                          ),
-                        },
+                      HtmlWidget(
+                        pesquisador.hinos[0].texto ?? '',
+                        textStyle: TextStyle(
+                          fontSize: _tamanhoTexto,
+                          height: 1.4,
+                        ),
                       ),
                     ],
                   ),

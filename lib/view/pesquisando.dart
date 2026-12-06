@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:validators/validators.dart';
 
 import 'package:pesquisadorhinos/view/components/carregando.dart';
 import 'package:pesquisadorhinos/view/components/itemHino.dart';
@@ -13,7 +12,6 @@ class PesquisandoApp extends StatefulWidget {
 }
 
 class _PesquisandoAppState extends State<PesquisandoApp> {
-  bool notNull(Object o) => o != null;
   final debouncer = Debouncer(milliseconds: 400);
 
   late ControlaPesquisa pesquisador;
@@ -77,7 +75,7 @@ class _PesquisandoAppState extends State<PesquisandoApp> {
                   onChanged: (texto) {
                     debouncer.run(() async {
                       if (texto.isNotEmpty &&
-                          (isInt(texto) || texto.length >= 3)) {
+                          (int.tryParse(texto) != null || texto.length >= 3)) {
                         setState(() {
                           taPesquisando = true;
                           taCarregando = true;
@@ -104,7 +102,7 @@ class _PesquisandoAppState extends State<PesquisandoApp> {
                 ),
               ),
               taPesquisando ? carregandoPesquisa() : informativo(prePesquisa),
-            ].where(notNull).toList(),
+            ],
           ),
         ),
       ),

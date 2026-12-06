@@ -43,7 +43,6 @@ class ControlaSelecoes {
         }).whereType<SelecoesDisponiveis>().toList();
 
         return selecoes;
-        break;
 
       case 'alfabeto':
         Map alfabeto = json.decode(
@@ -54,7 +53,6 @@ class ControlaSelecoes {
             .toList();
 
         return selecoes;
-        break;
 
       case 'coletanea':
         var pesquisa = "SELECT DISTINCT coletanea FROM hinos";
@@ -68,7 +66,6 @@ class ControlaSelecoes {
         }).whereType<SelecoesDisponiveis>().toList();
 
         return selecoes;
-        break;
 
       case 'especiais':
         Map especiais = json.decode(
@@ -80,7 +77,6 @@ class ControlaSelecoes {
             .toList();
 
         return selecoes;
-        break;
 
       case 'sugestoes':
         Map sugestoes = json.decode(
@@ -92,7 +88,6 @@ class ControlaSelecoes {
             .toList();
 
         return selecoes;
-        break;
 
       default:
     }
