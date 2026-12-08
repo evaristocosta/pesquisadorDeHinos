@@ -47,7 +47,6 @@ class ControlaPesquisa {
           hinos
         WHERE
           nome LIKE ? OR 
-          categoria LIKE ? OR 
           coletanea LIKE ? OR 
           texto LIKE ?
       """;
